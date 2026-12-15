@@ -1,0 +1,52 @@
+{
+  "source": "https://raw.githubusercontent.com/OnlineAnuragMishra/Projects/d8b0a0d2850583c2073deae4db57216d84982669/CYBERBULLY%20TWEET%20CLASSIFIER/cyberbullying_tweets.csv",
+  "sourceSha256": "2e88deb41537cab09e9490f659c6c5d9e0ce9ebe9396f1329b7c5685cb3796b3",
+  "config": {
+    "seed": 42,
+    "maxFeatures": 12000,
+    "minDocumentFrequency": 5,
+    "epochs": 70,
+    "learningRate": 0.04,
+    "l2": 0.00004,
+    "trainFraction": 0.7,
+    "validationFraction": 0.15
+  },
+  "counts": {
+    "input": 47692,
+    "invalid": 277,
+    "duplicates": 2520,
+    "conflictingGroups": 1663,
+    "train": 30259,
+    "validation": 6482,
+    "test": 6491
+  },
+  "threshold": 0.73,
+  "validation": {
+    "total": 6482,
+    "covered": 6464,
+    "tp": 5148,
+    "fp": 284,
+    "tn": 635,
+    "fn": 397,
+    "precision": 0.9477172312223858,
+    "recall": 0.9284039675383228,
+    "f1": 0.9379611915823995,
+    "macroBinaryF1": 0.7944547116292315,
+    "accuracy": 0.849009900990099,
+    "macroClassF1": 0.8310615149435278
+  },
+  "test": {
+    "total": 6491,
+    "covered": 6468,
+    "tp": 5122,
+    "fp": 293,
+    "tn": 622,
+    "fn": 431,
+    "precision": 0.9458910433979686,
+    "recall": 0.9223842967765172,
+    "f1": 0.9339897884755652,
+    "macroBinaryF1": 0.7830518048068883,
+    "accuracy": 0.8478664192949907,
+    "macroClassF1": 0.8290786790917902
+  }
+}

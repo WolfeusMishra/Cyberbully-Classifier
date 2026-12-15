@@ -1,0 +1,55 @@
+name: Verify and release
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check packaged application
+        run: node scripts/build.js --check
+      - name: Install browser verification tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.55.0
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Verify offline in three browsers
+        run: node scripts/browser-check.js
+      - name: Prepare checksum
+        run: sha256sum app.html > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-app
+          path: |
+            app.html
+            SHA256SUMS.txt
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-app
+          path: dist
+      - name: Publish versioned download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Bump the package version to publish changes."
+            exit 0
+          fi
+          gh release create "$tag" dist/app.html dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Cyberbully Classifier $tag" --notes "Download app.html and open it in a modern browser. Runs offline with the bundled model. SHA256SUMS.txt contains the file checksum."

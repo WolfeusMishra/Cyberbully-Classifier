@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cyberbully Classifier</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#222137;background:#f5f4fa;line-height:1.5;--ink:#222137;--muted:#625e76;--line:#dddbe8;--accent:#5636b5;--soft:#eee8ff}
+*{box-sizing:border-box}body{margin:0}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #8264dc;outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:#fff}.shell{max-width:1120px;margin:auto;padding:0 24px}.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.03em}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--accent);color:white}.badge{font-size:.8rem;font-weight:650;color:#305a46;background:#e4f4ea;border:1px solid #b9dec7;border-radius:99px;padding:4px 11px;white-space:nowrap}
+main{padding-top:44px!important;padding-bottom:36px!important}.eyebrow{font-weight:750;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}h1,h2,p{margin-top:0}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.055em;margin-bottom:12px}h2{font-size:1.25rem;letter-spacing:-.025em;margin-bottom:6px}.lead{max-width:690px;color:var(--muted);font-size:1.06rem;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 12px #24203908}.muted{color:var(--muted);font-size:.92rem}.labelrow,.actions,.scoreline{display:flex;align-items:center;justify-content:space-between;gap:12px}.labelrow{margin:20px 0 7px;font-size:.9rem;font-weight:650}.counter{font-size:.8rem;color:var(--muted);font-weight:500}
+textarea{width:100%;min-height:185px;resize:vertical;border:1px solid #c6c2d7;border-radius:12px;padding:14px;color:var(--ink);background:#fcfbff}textarea::placeholder{color:#77738a}.examples{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}.chip,.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:.85rem;font-weight:600}.chip:hover,.secondary:hover{background:#f4f1ff}.primary{background:var(--accent);color:white;border:0;border-radius:10px;padding:11px 18px;font-weight:700}.primary:hover{background:#44279b}.primary:disabled{opacity:.55;cursor:default}
+.result-empty{background:#f7f5ff;border:1px dashed #cbc4e5;border-radius:13px;padding:24px 16px;text-align:center;color:var(--muted);margin:20px 0 0}.verdict{font-size:1.15rem;font-weight:750;margin:18px 0 5px}.verdict.flag{color:#853315}.verdict.safe{color:#265d43}.scoreline{margin:17px 0 6px;font-size:.9rem;font-weight:650}.track{height:9px;background:#e9e6f2;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--accent)}.category{font-size:.9rem;margin:12px 0 6px}.term-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}.term-list li{background:var(--soft);border-radius:7px;padding:3px 8px;font-size:.82rem;overflow-wrap:anywhere}.section{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.barrow{margin:8px 0}.barlabel{font-size:.8rem;display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}.barrow .track{height:6px}.barrow .fill{background:#8270bf}.note{margin:18px 0 0;border-left:3px solid #9276df;padding:5px 0 5px 13px;color:var(--muted);font-size:.88rem}
+details{margin-top:18px;background:white;border:1px solid var(--line);border-radius:14px;padding:16px 20px}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:var(--muted);font-size:.9rem}footer{padding:0 0 26px;color:var(--muted);font-size:.8rem} [hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.shell{padding-left:16px;padding-right:16px}main{padding-top:28px!important}.card{padding:18px}.top{min-height:58px}.brand{font-size:.95rem}}
+</style>
+</head>
+<body>
+<header><div class="shell top"><div class="brand"><span class="mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.3c0 4.7 3 7.8 7.5 9.7 4.5-1.9 7.5-5 7.5-9.7V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.3 2.3 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cyberbully Classifier</div><span class="badge">Offline ready</span></div></header>
+<main class="shell">
+<p class="eyebrow">Machine learning · Text analysis</p>
+<h1>Cyberbullying text classifier</h1>
+<p class="lead">Analyze a short message for patterns associated with cyberbullying. Everything runs locally in your browser.</p>
+<div class="grid">
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">Message input</h2>
+<p class="muted">Paste or type a message to examine.</p>
+<div class="labelrow"><label for="input">Text to analyze</label><span id="counter" class="counter">0 / 5,000</span></div>
+<textarea id="input" maxlength="5000" placeholder="Enter a message here…" spellcheck="true"></textarea>
+<p class="muted" style="margin:12px 0 0">Try an example</p>
+<div class="examples"><button class="chip" id="example-neutral" type="button">Neutral message</button><button class="chip" id="example-flagged" type="button">Hostile message</button></div>
+<div class="actions"><button class="primary" id="analyze" type="button" disabled>Analyze text</button><button class="secondary" id="clear" type="button">Clear</button></div>
+<p class="muted" style="margin:10px 0 0">Shortcut · Ctrl / ⌘ + Enter</p>
+</section>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title">Analysis result</h2>
+<p class="muted">Model estimates for the submitted text.</p>
+<div id="empty" class="result-empty">Your result will appear here after analysis.</div>
+<div id="result" aria-live="polite" aria-atomic="true">
+<div id="verdict" class="verdict" hidden></div>
+<p id="explanation" class="muted" hidden></p>
+<div id="scores" hidden>
+<div class="scoreline"><span>Cyberbullying score</span><span id="score"></span></div>
+<div class="track" role="meter" id="meter" aria-label="Cyberbullying score" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="score-fill"></div></div>
+<p class="category" id="category"></p>
+<div class="section"><strong>Influential terms</strong><ul id="terms" class="term-list"></ul><p class="muted">Terms contributing to the model's selected comparison.</p></div>
+<details id="details"><summary>Category scores</summary><div id="bars"></div></details>
+</div>
+</div>
+<p class="note">Review context before acting. Scores can be wrong and should never be the sole basis for moderation.</p>
+</section>
+</div>
+<details><summary>About the model and privacy</summary>
+<p>This English-language model uses word and word-pair TF-IDF features with a six-class logistic regression. The cyberbullying score combines the five bullying categories. A validation-set threshold determines the displayed signal.</p>
+<p id="evaluation"></p>
+<p>Scores are model estimates and are not calibrated probabilities. Slang, sarcasm, quotations, identity terms and context can affect predictions. The model may show bias across groups.</p>
+<p>Text stays in this page's memory. The app makes no network requests and does not save submissions. Close the page or clear the input to remove the text from the interface.</p>
+</details>
+</main>
+<footer class="shell">Cyberbully Classifier · v1.0.0 · Local inference</footer>
+<script id="model-data" type="application/json">@@MODEL_DATA@@</script>
+<script>@@MODEL_CODE@@</script>
+<script>@@APP_CODE@@</script>
+</body>
+</html>
