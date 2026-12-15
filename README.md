@@ -50,7 +50,7 @@ For a local CSV with the same column names, use `node scripts/train.js --data pa
 For browser verification, install the development-only Playwright package and browsers, then run the check.
 
 ```sh
-npm install --no-save --no-package-lock playwright@1.55.0
+npm install --no-save --no-package-lock playwright@1.56.1
 npx playwright install chromium firefox webkit
 node scripts/browser-check.js
 ```
