@@ -55,7 +55,7 @@ npx playwright install chromium firefox webkit
 node scripts/browser-check.js
 ```
 
-The release workflow checks the packaged file offline in Chromium, Firefox and WebKit. Bump the version in `package.json` and update the version in `src/app.template.html` before merging a new release to main.
+The release workflow checks the packaged app in Chromium, Firefox and WebKit. If the hosted Linux WebKit runner rejects a file URL, it checks the same HTML inline. Chromium and Firefox must open the local file directly. Bump the version in `package.json` and update the version in `src/app.template.html` before merging a new release to main.
 
 ## Repository layout
 
