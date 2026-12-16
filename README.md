@@ -57,6 +57,10 @@ node scripts/browser-check.js
 
 The release workflow checks the packaged app in Chromium, Firefox and WebKit. If the hosted Linux WebKit runner rejects a file URL, it checks the same HTML inline. Chromium and Firefox must open the local file directly. Bump the version in `package.json` and update the version in `src/app.template.html` before merging a new release to main.
 
+## Train the next model
+
+[Open the v2 training notebook in Google Colab](https://colab.research.google.com/github/WolfeusMishra/Cyberbully-Classifier/blob/main/notebooks/cyberbully_v2_colab.ipynb). It uses the existing dataset, an editable set of examples, a held-out test set, high-recall threshold tuning, Drive checkpoints and ONNX export. Review its example labels before running. Training is separate from integrating the exported model into the browser app.
+
 ## Repository layout
 
 - `app.html` — ready-to-run application
