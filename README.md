@@ -59,7 +59,11 @@ The release workflow checks the packaged app in Chromium, Firefox and WebKit. If
 
 ## Train the next model
 
-[Open the v2 training notebook in Google Colab](https://colab.research.google.com/github/WolfeusMishra/Cyberbully-Classifier/blob/main/notebooks/cyberbully_v2_colab.ipynb). It uses the existing dataset, an editable set of examples, a held-out test set, high-recall threshold tuning, Drive checkpoints and ONNX export. Review its example labels before running. Training is separate from integrating the exported model into the browser app.
+[Open the v2 English training notebook in Google Colab](https://colab.research.google.com/github/WolfeusMishra/Cyberbully-Classifier/blob/main/notebooks/cyberbully_v2_colab.ipynb). Upload all eight supplied ZIPs to the Drive folder shown at the top of the notebook. It also loads the original tweet dataset. The notebook deduplicates normalized text across sources, maps a positive source label to a human-review flag, caps the merged set at 120,000 messages, checkpoints to Drive, evaluates on a held-out test split and exports a quantized ONNX bundle.
+
+The supplied collection is listed on Kaggle under [CC BY 4.0](https://www.kaggle.com/datasets/saurabhshahane/cyberbullying-dataset) and acknowledges Elsafoury’s [Mendeley Data collection](https://data.mendeley.com/datasets/jf4pzyvnpj/1). The label merge treats the joined sources as a broad abuse and aggression review signal. A flagged message is not necessarily cyberbullying. The raw ZIPs are not stored in this repository. Review attribution requirements before sharing trained weights.
+
+Training creates model files. The browser-app integration and release come after we review the results.
 
 ## Repository layout
 
